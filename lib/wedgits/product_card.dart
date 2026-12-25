@@ -23,12 +23,20 @@ class ProductCard extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(20),
                   child: Container(
-                    color: Colors.white,
+                    width: double.infinity,
+                    height: 200,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: Colors.white.withAlpha(50)),
+                      gradient: const RadialGradient(
+                        center: Alignment.center,
+                        radius: 0.5,
+                        colors: [Color(0xFF34354A), Color(0xFF1D1E28)],
+                      ),
+                    ),
                     child: Image.network(
                       oneProduct.imageUrl,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: 200,
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),
@@ -50,7 +58,7 @@ class ProductCard extends StatelessWidget {
                           Text(
                             oneProduct.rating.toString(),
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: 17,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
                             ),
@@ -66,14 +74,16 @@ class ProductCard extends StatelessWidget {
             SizedBox(height: 5),
             Text(
               " ${oneProduct.title}",
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
             ),
-            Text(
-              " \$${oneProduct.price} ",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Colors.purple,
+            Expanded(
+              child: Text(
+                " \$${oneProduct.price} ",
+                style: TextStyle(
+                  fontSize: 23,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.purple,
+                ),
               ),
             ),
           ],
