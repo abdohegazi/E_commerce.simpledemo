@@ -7,6 +7,7 @@ class ProductModel {
   final double rating;
   final double price;
   final double stock;
+  final List<dynamic> reviews; // Add a reviews field to hold the list of review
 
   ProductModel({
     required this.id,
@@ -17,6 +18,7 @@ class ProductModel {
     required this.rating,
     required this.stock,
     required this.brand,
+    required this.reviews,
   });
 
   factory ProductModel.fromApi(Map<String, dynamic> product) {
@@ -29,6 +31,7 @@ class ProductModel {
       rating: product['rating'].toDouble() ?? 0,
       stock: product['stock'].toDouble() ?? 0,
       brand: product['brand'] ?? " ",
+      reviews: product['reviews'],
     );
   }
 }

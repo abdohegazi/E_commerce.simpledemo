@@ -88,7 +88,15 @@ class ProductDetailsView extends StatelessWidget {
                       color: Colors.white,
                     ),
                   ),
-                  Text(''),
+                  SizedBox(width: 8),
+                  Text(
+                    '(${oneproduct.reviews.length} reviews)',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -159,14 +167,16 @@ class ProductDetailsView extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(
-                oneproduct.description,
-                style: TextStyle(
-                  color: Colors.grey,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w500,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  oneproduct.description,
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ),

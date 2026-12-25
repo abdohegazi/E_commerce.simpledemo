@@ -37,14 +37,14 @@ class _ProductsViewState extends State<ProductsView> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.shopping_bag, size: 50, color: Colors.purple[900]),
+                  Icon(Icons.shopping_bag, size: 50, color: Colors.purple),
                   Expanded(
                     child: Text(
                       ' shoply',
                       style: TextStyle(
-                        fontSize: 35,
+                        fontSize: 40,
                         fontWeight: FontWeight.bold,
-                        color: Colors.purple[900],
+                        color: Colors.purple,
                       ),
                     ),
                   ),
